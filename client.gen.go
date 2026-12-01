@@ -11303,6 +11303,10 @@ type GetEvents200JSONResponseBodyEvents72 struct {
 		// Note that only one of the [Zoom integrations][zoom-video-calls] can
 		// be configured on a Zulip server.
 		//
+		// Only the configured video call provider will successfully create calls
+		// even if other [call integrations][video-calls-production] are configured
+		// on the server.
+		//
 		// **Changes**: In Zulip 13.0 (feature level 514),
 		// added the Google Meet option.
 		//
@@ -11322,6 +11326,7 @@ type GetEvents200JSONResponseBodyEvents72 struct {
 		// to disable video call UI.
 		//
 		// [zoom-video-calls]: https://zulip.readthedocs.io/en/latest/production/video-calls.html#zoom
+		// [video-calls-production]: https://zulip.readthedocs.io/en/latest/production/video-calls.html
 		VideoChatProvider *int `json:"video_chat_provider,omitempty"`
 
 		// WaitingPeriodThreshold Members whose accounts have been created at least this many days ago
@@ -36086,7 +36091,14 @@ type ClientInterface interface {
 	//
 	// The acting user will be given the moderator role on the call.
 	//
-	// **Changes**: Prior to Zulip 10.0 (feature level 337), every
+	// Returns an error if BigBlueButton isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured BigBlueButton as its video call provider.
+	//
+	// Prior to Zulip 10.0 (feature level 337), every
 	// user was given the moderator role on BigBlueButton calls, via
 	// encoding a moderator password in the generated URLs.
 	//
@@ -36099,7 +36111,14 @@ type ClientInterface interface {
 	// Requires [Constructor Groups](/integrations/constructor-groups)
 	// to be configured on the Zulip server.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 460).
+	// Returns an error if Constructor Groups isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Constructor Groups as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 460).
 	//
 	// Corresponds with POST /calls/constructorgroups/create (the `CreateConstructorGroupsVideoCall` operationId).
 	CreateConstructorGroupsVideoCall(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36117,7 +36136,14 @@ type ClientInterface interface {
 	// /register` response](/api/register-queue), as well as the
 	// [`has_google_meet_token` event type](/api/get-events#has_google_meet_token).
 	//
-	// **Changes**: New in Zulip 13.0 (feature level 514).
+	// Returns an error if Google Meet isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Google Meet as its video call provider.
+	//
+	// New in Zulip 13.0 (feature level 514).
 	//
 	// Corresponds with POST /calls/google_meet/create (the `CreateGoogleMeetVideoCall` operationId).
 	CreateGoogleMeetVideoCall(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36128,7 +36154,14 @@ type ClientInterface interface {
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 	// Zulip server.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 465).
+	// Returns an error if Nextcloud Talk isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Nextcloud Talk as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 465).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36141,7 +36174,14 @@ type ClientInterface interface {
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 	// Zulip server.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 465).
+	// Returns an error if Nextcloud Talk isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Nextcloud Talk as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 465).
 	//
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
 	//
@@ -36161,7 +36201,14 @@ type ClientInterface interface {
 	// response](/api/register-queue), as well as the [`has_webex_token`
 	// event type](/api/get-events#has_webex_token).
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 493).
+	// Returns an error if Webex isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Webex as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 493).
 	//
 	// Corresponds with POST /calls/webex/create (the `CreateWebexVideoCall` operationId).
 	CreateWebexVideoCall(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40912,7 +40959,14 @@ func (c *Client) RegenerateBotApiKey(ctx context.Context, botId BotId, reqEditor
 //
 // The acting user will be given the moderator role on the call.
 //
-// **Changes**: Prior to Zulip 10.0 (feature level 337), every
+// Returns an error if BigBlueButton isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured BigBlueButton as its video call provider.
+//
+// Prior to Zulip 10.0 (feature level 337), every
 // user was given the moderator role on BigBlueButton calls, via
 // encoding a moderator password in the generated URLs.
 //
@@ -40935,7 +40989,14 @@ func (c *Client) CreateBigBlueButtonVideoCall(ctx context.Context, params *Creat
 // Requires [Constructor Groups](/integrations/constructor-groups)
 // to be configured on the Zulip server.
 //
-// **Changes**: New in Zulip 12.0 (feature level 460).
+// Returns an error if Constructor Groups isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Constructor Groups as its video call provider.
+//
+// New in Zulip 12.0 (feature level 460).
 //
 // Corresponds with POST /calls/constructorgroups/create (the `CreateConstructorGroupsVideoCall` operationId).
 func (c *Client) CreateConstructorGroupsVideoCall(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -40963,7 +41024,14 @@ func (c *Client) CreateConstructorGroupsVideoCall(ctx context.Context, reqEditor
 // /register` response](/api/register-queue), as well as the
 // [`has_google_meet_token` event type](/api/get-events#has_google_meet_token).
 //
-// **Changes**: New in Zulip 13.0 (feature level 514).
+// Returns an error if Google Meet isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Google Meet as its video call provider.
+//
+// New in Zulip 13.0 (feature level 514).
 //
 // Corresponds with POST /calls/google_meet/create (the `CreateGoogleMeetVideoCall` operationId).
 func (c *Client) CreateGoogleMeetVideoCall(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -40984,7 +41052,14 @@ func (c *Client) CreateGoogleMeetVideoCall(ctx context.Context, reqEditors ...Re
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 // Zulip server.
 //
-// **Changes**: New in Zulip 12.0 (feature level 465).
+// Returns an error if Nextcloud Talk isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Nextcloud Talk as its video call provider.
+//
+// New in Zulip 12.0 (feature level 465).
 //
 // Takes any type of body and a specified content type.
 //
@@ -41007,7 +41082,14 @@ func (c *Client) CreateNextcloudTalkVideoCallWithBody(ctx context.Context, conte
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 // Zulip server.
 //
-// **Changes**: New in Zulip 12.0 (feature level 465).
+// Returns an error if Nextcloud Talk isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Nextcloud Talk as its video call provider.
+//
+// New in Zulip 12.0 (feature level 465).
 //
 // Takes a body of the `application/x-www-form-urlencoded` content type.
 //
@@ -41037,7 +41119,14 @@ func (c *Client) CreateNextcloudTalkVideoCallWithFormdataBody(ctx context.Contex
 // response](/api/register-queue), as well as the [`has_webex_token`
 // event type](/api/get-events#has_webex_token).
 //
-// **Changes**: New in Zulip 12.0 (feature level 493).
+// Returns an error if Webex isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Webex as its video call provider.
+//
+// New in Zulip 12.0 (feature level 493).
 //
 // Corresponds with POST /calls/webex/create (the `CreateWebexVideoCall` operationId).
 func (c *Client) CreateWebexVideoCall(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -55649,7 +55738,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// The acting user will be given the moderator role on the call.
 	//
-	// **Changes**: Prior to Zulip 10.0 (feature level 337), every
+	// Returns an error if BigBlueButton isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured BigBlueButton as its video call provider.
+	//
+	// Prior to Zulip 10.0 (feature level 337), every
 	// user was given the moderator role on BigBlueButton calls, via
 	// encoding a moderator password in the generated URLs.
 	//
@@ -55664,7 +55760,14 @@ type ClientWithResponsesInterface interface {
 	// Requires [Constructor Groups](/integrations/constructor-groups)
 	// to be configured on the Zulip server.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 460).
+	// Returns an error if Constructor Groups isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Constructor Groups as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 460).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55684,7 +55787,14 @@ type ClientWithResponsesInterface interface {
 	// /register` response](/api/register-queue), as well as the
 	// [`has_google_meet_token` event type](/api/get-events#has_google_meet_token).
 	//
-	// **Changes**: New in Zulip 13.0 (feature level 514).
+	// Returns an error if Google Meet isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Google Meet as its video call provider.
+	//
+	// New in Zulip 13.0 (feature level 514).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55697,7 +55807,14 @@ type ClientWithResponsesInterface interface {
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 	// Zulip server.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 465).
+	// Returns an error if Nextcloud Talk isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Nextcloud Talk as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 465).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55710,7 +55827,14 @@ type ClientWithResponsesInterface interface {
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 	// Zulip server.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 465).
+	// Returns an error if Nextcloud Talk isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Nextcloud Talk as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 465).
 	//
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55730,7 +55854,14 @@ type ClientWithResponsesInterface interface {
 	// response](/api/register-queue), as well as the [`has_webex_token`
 	// event type](/api/get-events#has_webex_token).
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 493).
+	// Returns an error if Webex isn't the organization's
+	// [configured call provider](/help/configure-call-provider).
+	//
+	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// this endpoint did not verify that the organization had
+	// configured Webex as its video call provider.
+	//
+	// New in Zulip 12.0 (feature level 493).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -68545,6 +68676,10 @@ type RegisterQueueResponse struct {
 		// Note that only one of the [Zoom integrations][zoom-video-calls] can
 		// be configured on a Zulip server.
 		//
+		// Only the configured video call provider will successfully create calls
+		// even if other [call integrations][video-calls-production] are configured
+		// on the server.
+		//
 		// **Changes**: In Zulip 13.0 (feature level 514), added the
 		// Google Meet option.
 		//
@@ -68564,6 +68699,7 @@ type RegisterQueueResponse struct {
 		// to disable video call UI.
 		//
 		// [zoom-video-calls]: https://zulip.readthedocs.io/en/latest/production/video-calls.html#zoom
+		// [video-calls-production]: https://zulip.readthedocs.io/en/latest/production/video-calls.html
 		RealmVideoChatProvider *int `json:"realm_video_chat_provider,omitempty"`
 
 		// RealmWaitingPeriodThreshold Present if `realm` is present in `fetch_event_types`.
@@ -72081,6 +72217,10 @@ func (r RegisterQueueResponse) GetJSON200() *struct {
 	// Note that only one of the [Zoom integrations][zoom-video-calls] can
 	// be configured on a Zulip server.
 	//
+	// Only the configured video call provider will successfully create calls
+	// even if other [call integrations][video-calls-production] are configured
+	// on the server.
+	//
 	// **Changes**: In Zulip 13.0 (feature level 514), added the
 	// Google Meet option.
 	//
@@ -72100,6 +72240,7 @@ func (r RegisterQueueResponse) GetJSON200() *struct {
 	// to disable video call UI.
 	//
 	// [zoom-video-calls]: https://zulip.readthedocs.io/en/latest/production/video-calls.html#zoom
+	// [video-calls-production]: https://zulip.readthedocs.io/en/latest/production/video-calls.html
 	RealmVideoChatProvider *int `json:"realm_video_chat_provider,omitempty"`
 
 	// RealmWaitingPeriodThreshold Present if `realm` is present in `fetch_event_types`.
@@ -79353,7 +79494,14 @@ func (c *ClientWithResponses) RegenerateBotApiKeyWithResponse(ctx context.Contex
 //
 // The acting user will be given the moderator role on the call.
 //
-// **Changes**: Prior to Zulip 10.0 (feature level 337), every
+// Returns an error if BigBlueButton isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured BigBlueButton as its video call provider.
+//
+// Prior to Zulip 10.0 (feature level 337), every
 // user was given the moderator role on BigBlueButton calls, via
 // encoding a moderator password in the generated URLs.
 //
@@ -79374,7 +79522,14 @@ func (c *ClientWithResponses) CreateBigBlueButtonVideoCallWithResponse(ctx conte
 // Requires [Constructor Groups](/integrations/constructor-groups)
 // to be configured on the Zulip server.
 //
-// **Changes**: New in Zulip 12.0 (feature level 460).
+// Returns an error if Constructor Groups isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Constructor Groups as its video call provider.
+//
+// New in Zulip 12.0 (feature level 460).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -79400,7 +79555,14 @@ func (c *ClientWithResponses) CreateConstructorGroupsVideoCallWithResponse(ctx c
 // /register` response](/api/register-queue), as well as the
 // [`has_google_meet_token` event type](/api/get-events#has_google_meet_token).
 //
-// **Changes**: New in Zulip 13.0 (feature level 514).
+// Returns an error if Google Meet isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Google Meet as its video call provider.
+//
+// New in Zulip 13.0 (feature level 514).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -79419,7 +79581,14 @@ func (c *ClientWithResponses) CreateGoogleMeetVideoCallWithResponse(ctx context.
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 // Zulip server.
 //
-// **Changes**: New in Zulip 12.0 (feature level 465).
+// Returns an error if Nextcloud Talk isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Nextcloud Talk as its video call provider.
+//
+// New in Zulip 12.0 (feature level 465).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -79438,7 +79607,14 @@ func (c *ClientWithResponses) CreateNextcloudTalkVideoCallWithBodyWithResponse(c
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
 // Zulip server.
 //
-// **Changes**: New in Zulip 12.0 (feature level 465).
+// Returns an error if Nextcloud Talk isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Nextcloud Talk as its video call provider.
+//
+// New in Zulip 12.0 (feature level 465).
 //
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -79464,7 +79640,14 @@ func (c *ClientWithResponses) CreateNextcloudTalkVideoCallWithFormdataBodyWithRe
 // response](/api/register-queue), as well as the [`has_webex_token`
 // event type](/api/get-events#has_webex_token).
 //
-// **Changes**: New in Zulip 12.0 (feature level 493).
+// Returns an error if Webex isn't the organization's
+// [configured call provider](/help/configure-call-provider).
+//
+// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// this endpoint did not verify that the organization had
+// configured Webex as its video call provider.
+//
+// New in Zulip 12.0 (feature level 493).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -91425,6 +91608,10 @@ func ParseRegisterQueueResponse(rsp *http.Response) (*RegisterQueueResponse, err
 			// Note that only one of the [Zoom integrations][zoom-video-calls] can
 			// be configured on a Zulip server.
 			//
+			// Only the configured video call provider will successfully create calls
+			// even if other [call integrations][video-calls-production] are configured
+			// on the server.
+			//
 			// **Changes**: In Zulip 13.0 (feature level 514), added the
 			// Google Meet option.
 			//
@@ -91444,6 +91631,7 @@ func ParseRegisterQueueResponse(rsp *http.Response) (*RegisterQueueResponse, err
 			// to disable video call UI.
 			//
 			// [zoom-video-calls]: https://zulip.readthedocs.io/en/latest/production/video-calls.html#zoom
+			// [video-calls-production]: https://zulip.readthedocs.io/en/latest/production/video-calls.html
 			RealmVideoChatProvider *int `json:"realm_video_chat_provider,omitempty"`
 
 			// RealmWaitingPeriodThreshold Present if `realm` is present in `fetch_event_types`.

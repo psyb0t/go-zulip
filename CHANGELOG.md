@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.1, 2026-12-01
+
+- Updated doc comments for the video call endpoints `CreateBigBlueButtonVideoCall`, `CreateConstructorGroupsVideoCall`, `CreateGoogleMeetVideoCall`, `CreateNextcloudTalkVideoCall` and `CreateWebexVideoCall` on `ClientInterface` and `Client`. They now say the endpoint returns an error when its provider is not the organization's configured call provider (Zulip 14.0, feature level 528).
+- Updated the doc comment for the `VideoChatProvider` event field to say only the configured video call provider can create calls.
+- No exported API changed.
+
 ## v0.5.0, 2026-11-19
 
 - Breaking: `RegisterQueueResponse.JSON200` and `RegisterQueueResponse.GetJSON200` return a different anonymous struct type because of the new `WebRightClickOpensMessageActionsMenu` field, so code that declares the old type must change.
