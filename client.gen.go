@@ -7171,17 +7171,34 @@ type UserBase struct {
 	// DateJoined The time when the user joined. For users imported from other
 	// applications and users created via the API, this is set to the
 	// account creation time until the user logs in for the first time,
-	// after which it is updated to that login time.
+	// after which it is updated to that login time. Users imported from
+	// another Zulip server keep the value from that server if the export
+	// records that they had used Zulip there; otherwise, it is updated
+	// when they first log in to this server.
 	//
-	// For imported users, clients can use the `is_imported_stub` flag
-	// to determine how to display this field: when `is_imported_stub`
-	// is `true`, the user has not yet logged in and this value is the
-	// account creation time during import; when `is_imported_stub` is
-	// `false`, this value reflects when the user first logged in.
+	// If an imported user or a user created via the API first logged in to
+	// this server before it was upgraded to Zulip 14.0, this is the time of
+	// their first web/desktop app login if that happened between the
+	// upgrades to Zulip 12.0 (feature level 475) and 14.0, and otherwise
+	// the value from before their first login.
 	//
-	// **Changes**: Starting with Zulip 12.0 (feature level 475),
-	// this field is updated when an imported stub user or a user created
-	// via the API logs in for the first time.
+	// For users imported from other applications, clients can use the
+	// `is_imported_stub` flag to determine how to display this field:
+	// when `is_imported_stub` is `true`, the user has not yet logged in
+	// and this value is the account creation time during import; when
+	// `is_imported_stub` is `false`, this value reflects when the user
+	// first logged in, except for users who first logged in to this server
+	// before it was upgraded to Zulip 14.0, and for users imported before
+	// Zulip 12.0 (feature level 433).
+	//
+	// **Changes**: Before Zulip 14.0, this field was updated only when the
+	// user first logged in to the web/desktop app, even if they had already
+	// used Zulip through a mobile app or the API, or on the Zulip server
+	// they were imported from.
+	//
+	// Before Zulip 12.0 (feature level 475), this field was not updated
+	// when an imported stub user or a user created via the API logged in
+	// for the first time.
 	DateJoined *string `json:"date_joined,omitempty"`
 
 	// DeliveryEmail The user's real email address. This value will be `null` if you cannot
@@ -7232,7 +7249,16 @@ type UserBase struct {
 	// accounts when the user starts using Zulip, preserving that imported
 	// user's message history.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 433).
+	// Users imported from another Zulip server keep the value of this
+	// field from that server. Users imported before Zulip 12.0
+	// (feature level 433) always have this field set to `false`, so it
+	// does not indicate whether they have logged in.
+	//
+	// **Changes**: Before Zulip 14.0, this field could remain `true` after
+	// the user had started using Zulip, for example, if they had logged in
+	// only through a mobile app or the API.
+	//
+	// New in Zulip 12.0 (feature level 433).
 	//
 	//
 	// Example: false
@@ -76516,17 +76542,34 @@ type GetOwnUserResponse struct {
 		// DateJoined The time when the user joined. For users imported from other
 		// applications and users created via the API, this is set to the
 		// account creation time until the user logs in for the first time,
-		// after which it is updated to that login time.
+		// after which it is updated to that login time. Users imported from
+		// another Zulip server keep the value from that server if the export
+		// records that they had used Zulip there; otherwise, it is updated
+		// when they first log in to this server.
 		//
-		// For imported users, clients can use the `is_imported_stub` flag
-		// to determine how to display this field: when `is_imported_stub`
-		// is `true`, the user has not yet logged in and this value is the
-		// account creation time during import; when `is_imported_stub` is
-		// `false`, this value reflects when the user first logged in.
+		// If an imported user or a user created via the API first logged in to
+		// this server before it was upgraded to Zulip 14.0, this is the time of
+		// their first web/desktop app login if that happened between the
+		// upgrades to Zulip 12.0 (feature level 475) and 14.0, and otherwise
+		// the value from before their first login.
 		//
-		// **Changes**: Starting with Zulip 12.0 (feature level 475),
-		// this field is updated when an imported stub user or a user created
-		// via the API logs in for the first time.
+		// For users imported from other applications, clients can use the
+		// `is_imported_stub` flag to determine how to display this field:
+		// when `is_imported_stub` is `true`, the user has not yet logged in
+		// and this value is the account creation time during import; when
+		// `is_imported_stub` is `false`, this value reflects when the user
+		// first logged in, except for users who first logged in to this server
+		// before it was upgraded to Zulip 14.0, and for users imported before
+		// Zulip 12.0 (feature level 433).
+		//
+		// **Changes**: Before Zulip 14.0, this field was updated only when the
+		// user first logged in to the web/desktop app, even if they had already
+		// used Zulip through a mobile app or the API, or on the Zulip server
+		// they were imported from.
+		//
+		// Before Zulip 12.0 (feature level 475), this field was not updated
+		// when an imported stub user or a user created via the API logged in
+		// for the first time.
 		//
 		// New in Zulip 3.0 (feature level 10).
 		//
@@ -76590,7 +76633,16 @@ type GetOwnUserResponse struct {
 		// accounts when the user starts using Zulip, preserving that imported
 		// user's message history.
 		//
-		// **Changes**: New in Zulip 12.0 (feature level 433).
+		// Users imported from another Zulip server keep the value of this
+		// field from that server. Users imported before Zulip 12.0
+		// (feature level 433) always have this field set to `false`, so it
+		// does not indicate whether they have logged in.
+		//
+		// **Changes**: Before Zulip 14.0, this field could remain `true` after
+		// the user had started using Zulip, for example, if they had logged in
+		// only through a mobile app or the API.
+		//
+		// New in Zulip 12.0 (feature level 433).
 		//
 		//
 		// Example: false
@@ -76680,17 +76732,34 @@ func (r GetOwnUserResponse) GetJSON200() *struct {
 	// DateJoined The time when the user joined. For users imported from other
 	// applications and users created via the API, this is set to the
 	// account creation time until the user logs in for the first time,
-	// after which it is updated to that login time.
+	// after which it is updated to that login time. Users imported from
+	// another Zulip server keep the value from that server if the export
+	// records that they had used Zulip there; otherwise, it is updated
+	// when they first log in to this server.
 	//
-	// For imported users, clients can use the `is_imported_stub` flag
-	// to determine how to display this field: when `is_imported_stub`
-	// is `true`, the user has not yet logged in and this value is the
-	// account creation time during import; when `is_imported_stub` is
-	// `false`, this value reflects when the user first logged in.
+	// If an imported user or a user created via the API first logged in to
+	// this server before it was upgraded to Zulip 14.0, this is the time of
+	// their first web/desktop app login if that happened between the
+	// upgrades to Zulip 12.0 (feature level 475) and 14.0, and otherwise
+	// the value from before their first login.
 	//
-	// **Changes**: Starting with Zulip 12.0 (feature level 475),
-	// this field is updated when an imported stub user or a user created
-	// via the API logs in for the first time.
+	// For users imported from other applications, clients can use the
+	// `is_imported_stub` flag to determine how to display this field:
+	// when `is_imported_stub` is `true`, the user has not yet logged in
+	// and this value is the account creation time during import; when
+	// `is_imported_stub` is `false`, this value reflects when the user
+	// first logged in, except for users who first logged in to this server
+	// before it was upgraded to Zulip 14.0, and for users imported before
+	// Zulip 12.0 (feature level 433).
+	//
+	// **Changes**: Before Zulip 14.0, this field was updated only when the
+	// user first logged in to the web/desktop app, even if they had already
+	// used Zulip through a mobile app or the API, or on the Zulip server
+	// they were imported from.
+	//
+	// Before Zulip 12.0 (feature level 475), this field was not updated
+	// when an imported stub user or a user created via the API logged in
+	// for the first time.
 	//
 	// New in Zulip 3.0 (feature level 10).
 	//
@@ -76754,7 +76823,16 @@ func (r GetOwnUserResponse) GetJSON200() *struct {
 	// accounts when the user starts using Zulip, preserving that imported
 	// user's message history.
 	//
-	// **Changes**: New in Zulip 12.0 (feature level 433).
+	// Users imported from another Zulip server keep the value of this
+	// field from that server. Users imported before Zulip 12.0
+	// (feature level 433) always have this field set to `false`, so it
+	// does not indicate whether they have logged in.
+	//
+	// **Changes**: Before Zulip 14.0, this field could remain `true` after
+	// the user had started using Zulip, for example, if they had logged in
+	// only through a mobile app or the API.
+	//
+	// New in Zulip 12.0 (feature level 433).
 	//
 	//
 	// Example: false
@@ -94719,17 +94797,34 @@ func ParseGetOwnUserResponse(rsp *http.Response) (*GetOwnUserResponse, error) {
 			// DateJoined The time when the user joined. For users imported from other
 			// applications and users created via the API, this is set to the
 			// account creation time until the user logs in for the first time,
-			// after which it is updated to that login time.
+			// after which it is updated to that login time. Users imported from
+			// another Zulip server keep the value from that server if the export
+			// records that they had used Zulip there; otherwise, it is updated
+			// when they first log in to this server.
 			//
-			// For imported users, clients can use the `is_imported_stub` flag
-			// to determine how to display this field: when `is_imported_stub`
-			// is `true`, the user has not yet logged in and this value is the
-			// account creation time during import; when `is_imported_stub` is
-			// `false`, this value reflects when the user first logged in.
+			// If an imported user or a user created via the API first logged in to
+			// this server before it was upgraded to Zulip 14.0, this is the time of
+			// their first web/desktop app login if that happened between the
+			// upgrades to Zulip 12.0 (feature level 475) and 14.0, and otherwise
+			// the value from before their first login.
 			//
-			// **Changes**: Starting with Zulip 12.0 (feature level 475),
-			// this field is updated when an imported stub user or a user created
-			// via the API logs in for the first time.
+			// For users imported from other applications, clients can use the
+			// `is_imported_stub` flag to determine how to display this field:
+			// when `is_imported_stub` is `true`, the user has not yet logged in
+			// and this value is the account creation time during import; when
+			// `is_imported_stub` is `false`, this value reflects when the user
+			// first logged in, except for users who first logged in to this server
+			// before it was upgraded to Zulip 14.0, and for users imported before
+			// Zulip 12.0 (feature level 433).
+			//
+			// **Changes**: Before Zulip 14.0, this field was updated only when the
+			// user first logged in to the web/desktop app, even if they had already
+			// used Zulip through a mobile app or the API, or on the Zulip server
+			// they were imported from.
+			//
+			// Before Zulip 12.0 (feature level 475), this field was not updated
+			// when an imported stub user or a user created via the API logged in
+			// for the first time.
 			//
 			// New in Zulip 3.0 (feature level 10).
 			//
@@ -94793,7 +94888,16 @@ func ParseGetOwnUserResponse(rsp *http.Response) (*GetOwnUserResponse, error) {
 			// accounts when the user starts using Zulip, preserving that imported
 			// user's message history.
 			//
-			// **Changes**: New in Zulip 12.0 (feature level 433).
+			// Users imported from another Zulip server keep the value of this
+			// field from that server. Users imported before Zulip 12.0
+			// (feature level 433) always have this field set to `false`, so it
+			// does not indicate whether they have logged in.
+			//
+			// **Changes**: Before Zulip 14.0, this field could remain `true` after
+			// the user had started using Zulip, for example, if they had logged in
+			// only through a mobile app or the API.
+			//
+			// New in Zulip 12.0 (feature level 433).
 			//
 			//
 			// Example: false

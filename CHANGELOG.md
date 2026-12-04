@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.2, 2026-12-04
+
+- Updated doc comments for the `DateJoined` and `IsImportedStub` fields on `UserBase` and on the anonymous user struct inside `GetOwnUserResponse`. They now say that users imported from another Zulip server keep their `DateJoined` value when the export records prior use, and that `DateJoined` is set on first login to the server for other users (Zulip 14.0).
+- The comments also say that users imported before Zulip 12.0 (feature level 433) always have `IsImportedStub` set to `false`, and that before Zulip 14.0 the fields were updated only by a first web or desktop app login.
+- No exported API changed.
+
 ## v0.5.1, 2026-12-01
 
 - Updated doc comments for the video call endpoints `CreateBigBlueButtonVideoCall`, `CreateConstructorGroupsVideoCall`, `CreateGoogleMeetVideoCall`, `CreateNextcloudTalkVideoCall` and `CreateWebexVideoCall` on `ClientInterface` and `Client`. They now say the endpoint returns an error when its provider is not the organization's configured call provider (Zulip 14.0, feature level 528).
