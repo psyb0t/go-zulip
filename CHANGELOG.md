@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.3, 2026-12-09
+
+- Added support for the optional `Idempotency-Key` request header on `SendMessage` (Zulip 14.0, feature level 529). The doc comments on `SendMessage`, `SendMessageWithBody` and the matching `ClientInterface` methods now describe it. Before Zulip 14.0 the header was ignored.
+- Added the types `IdempotencyKeyInUseError` and `InvalidIdempotencyKeyError`, each with an optional `IdempotencyKey` field.
+- Added the field `SendMessageResponse.JSON409` and the method `SendMessageResponse.GetJSON409`, which hold the parsed HTTP 409 response.
+- Added the type `SendMessage400JSONResponseBody4` for an invalid idempotency key, with `SendMessage400JSONResponseBody.AsSendMessage400JSONResponseBody4`, `FromSendMessage400JSONResponseBody4` and `MergeSendMessage400JSONResponseBody4`.
+
 ## v0.5.2, 2026-12-04
 
 - Updated doc comments for the `DateJoined` and `IsImportedStub` fields on `UserBase` and on the anonymous user struct inside `GetOwnUserResponse`. They now say that users imported from another Zulip server keep their `DateJoined` value when the export records prior use, and that `DateJoined` is set on first login to the server for other users (Zulip 14.0).

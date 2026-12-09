@@ -5354,6 +5354,13 @@ type GroupSettingValueUpdate_Old struct {
 // Example: false
 type HistoryPublicToSubscribers = bool
 
+// IdempotencyKeyInUseError defines model for IdempotencyKeyInUseError.
+type IdempotencyKeyInUseError struct {
+	Code   interface{} `json:"code"`
+	Msg    interface{} `json:"msg"`
+	Result interface{} `json:"result"`
+}
+
 // IgnoredParametersBase defines model for IgnoredParametersBase.
 type IgnoredParametersBase struct {
 	// IgnoredParametersUnsupported An array of any parameters sent in the request that are not
@@ -5424,6 +5431,17 @@ type InvalidChannelError struct {
 	Code   interface{} `json:"code"`
 	Msg    interface{} `json:"msg"`
 	Result interface{} `json:"result"`
+}
+
+// InvalidIdempotencyKeyError defines model for InvalidIdempotencyKeyError.
+type InvalidIdempotencyKeyError struct {
+	Code interface{} `json:"code"`
+
+	// IdempotencyKey The value of the `Idempotency-Key` header, which is not a UUID in a
+	// supported format.
+	IdempotencyKey *string     `json:"idempotency_key,omitempty"`
+	Msg            interface{} `json:"msg"`
+	Result         interface{} `json:"result"`
 }
 
 // InvalidMessageError defines model for InvalidMessageError.
@@ -13095,6 +13113,17 @@ type SendMessage400JSONResponseBody3 struct {
 	Code   interface{} `json:"code"`
 	Msg    interface{} `json:"msg"`
 	Result interface{} `json:"result"`
+}
+
+// SendMessage400JSONResponseBody4 defines parameters for SendMessage.
+type SendMessage400JSONResponseBody4 struct {
+	Code interface{} `json:"code"`
+
+	// IdempotencyKey The value of the `Idempotency-Key` header, which is not a UUID in a
+	// supported format.
+	IdempotencyKey *string     `json:"idempotency_key,omitempty"`
+	Msg            interface{} `json:"msg"`
+	Result         interface{} `json:"result"`
 }
 
 // SendMessage400JSONResponseBody defines parameters for SendMessage.
@@ -28463,6 +28492,32 @@ func (t *SendMessage400JSONResponseBody) MergeSendMessage400JSONResponseBody3(v 
 	return err
 }
 
+// AsSendMessage400JSONResponseBody4 returns the union data inside the SendMessage400JSONResponseBody as a SendMessage400JSONResponseBody4
+func (t SendMessage400JSONResponseBody) AsSendMessage400JSONResponseBody4() (SendMessage400JSONResponseBody4, error) {
+	var body SendMessage400JSONResponseBody4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSendMessage400JSONResponseBody4 overwrites any union data inside the SendMessage400JSONResponseBody as the provided SendMessage400JSONResponseBody4
+func (t *SendMessage400JSONResponseBody) FromSendMessage400JSONResponseBody4(v SendMessage400JSONResponseBody4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSendMessage400JSONResponseBody4 performs a merge with any union data inside the SendMessage400JSONResponseBody, using the provided SendMessage400JSONResponseBody4
+func (t *SendMessage400JSONResponseBody) MergeSendMessage400JSONResponseBody4(v SendMessage400JSONResponseBody4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t SendMessage400JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -37113,6 +37168,14 @@ type ClientInterface interface {
 	// Send a [channel message](/help/introduction-to-topics) or a
 	// [direct message](/help/direct-messages).
 	//
+	// Supports the optional
+	// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+	// request header, which lets clients safely retry sending a message
+	// without it being sent twice.
+	//
+	// **Changes**: Before Zulip 14.0 (feature level 529), the
+	// `Idempotency-Key` request header was ignored.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /messages (the `SendMessage` operationId).
@@ -37122,6 +37185,14 @@ type ClientInterface interface {
 	//
 	// Send a [channel message](/help/introduction-to-topics) or a
 	// [direct message](/help/direct-messages).
+	//
+	// Supports the optional
+	// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+	// request header, which lets clients safely retry sending a message
+	// without it being sent twice.
+	//
+	// **Changes**: Before Zulip 14.0 (feature level 529), the
+	// `Idempotency-Key` request header was ignored.
 	//
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
 	//
@@ -42536,6 +42607,14 @@ func (c *Client) GetMessages(ctx context.Context, params *GetMessagesParams, req
 // Send a [channel message](/help/introduction-to-topics) or a
 // [direct message](/help/direct-messages).
 //
+// Supports the optional
+// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+// request header, which lets clients safely retry sending a message
+// without it being sent twice.
+//
+// **Changes**: Before Zulip 14.0 (feature level 529), the
+// `Idempotency-Key` request header was ignored.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /messages (the `SendMessage` operationId).
@@ -42555,6 +42634,14 @@ func (c *Client) SendMessageWithBody(ctx context.Context, contentType string, bo
 //
 // Send a [channel message](/help/introduction-to-topics) or a
 // [direct message](/help/direct-messages).
+//
+// Supports the optional
+// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+// request header, which lets clients safely retry sending a message
+// without it being sent twice.
+//
+// **Changes**: Before Zulip 14.0 (feature level 529), the
+// `Idempotency-Key` request header was ignored.
 //
 // Takes a body of the `application/x-www-form-urlencoded` content type.
 //
@@ -56796,6 +56883,14 @@ type ClientWithResponsesInterface interface {
 	// Send a [channel message](/help/introduction-to-topics) or a
 	// [direct message](/help/direct-messages).
 	//
+	// Supports the optional
+	// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+	// request header, which lets clients safely retry sending a message
+	// without it being sent twice.
+	//
+	// **Changes**: Before Zulip 14.0 (feature level 529), the
+	// `Idempotency-Key` request header was ignored.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /messages (the `SendMessage` operationId).
@@ -56805,6 +56900,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Send a [channel message](/help/introduction-to-topics) or a
 	// [direct message](/help/direct-messages).
+	//
+	// Supports the optional
+	// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+	// request header, which lets clients safely retry sending a message
+	// without it being sent twice.
+	//
+	// **Changes**: Before Zulip 14.0 (feature level 529), the
+	// `Idempotency-Key` request header was ignored.
 	//
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -63476,6 +63579,12 @@ type SendMessageResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *SendMessage400JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *struct {
+		Code   interface{} `json:"code"`
+		Msg    interface{} `json:"msg"`
+		Result interface{} `json:"result"`
+	}
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -63545,6 +63654,15 @@ func (r SendMessageResponse) GetJSON200() *struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r SendMessageResponse) GetJSON400() *SendMessage400JSONResponseBody {
 	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SendMessageResponse) GetJSON409() *struct {
+	Code   interface{} `json:"code"`
+	Msg    interface{} `json:"msg"`
+	Result interface{} `json:"result"`
+} {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -80938,6 +81056,14 @@ func (c *ClientWithResponses) GetMessagesWithResponse(ctx context.Context, param
 // Send a [channel message](/help/introduction-to-topics) or a
 // [direct message](/help/direct-messages).
 //
+// Supports the optional
+// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+// request header, which lets clients safely retry sending a message
+// without it being sent twice.
+//
+// **Changes**: Before Zulip 14.0 (feature level 529), the
+// `Idempotency-Key` request header was ignored.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /messages (the `SendMessage` operationId).
@@ -80953,6 +81079,14 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 //
 // Send a [channel message](/help/introduction-to-topics) or a
 // [direct message](/help/direct-messages).
+//
+// Supports the optional
+// [`Idempotency-Key`](/api/http-headers#the-idempotency-key-request-header)
+// request header, which lets clients safely retry sending a message
+// without it being sent twice.
+//
+// **Changes**: Before Zulip 14.0 (feature level 529), the
+// `Idempotency-Key` request header was ignored.
 //
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -87660,6 +87794,17 @@ func ParseSendMessageResponse(rsp *http.Response) (*SendMessageResponse, error) 
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Code   interface{} `json:"code"`
+			Msg    interface{} `json:"msg"`
+			Result interface{} `json:"result"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
