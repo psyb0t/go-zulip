@@ -4249,6 +4249,7 @@ type BasicChannel struct {
 	CanSubscribeGroup                 interface{} `json:"can_subscribe_group"`
 	CreatorId                         interface{} `json:"creator_id"`
 	DateCreated                       interface{} `json:"date_created"`
+	DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language,omitempty"`
 	DefaultPushNotifications          interface{} `json:"default_push_notifications"`
 	Description                       interface{} `json:"description"`
 	FirstMessageId                    interface{} `json:"first_message_id"`
@@ -4310,6 +4311,18 @@ type BasicChannelBase struct {
 	//
 	// **Changes**: New in Zulip 4.0 (feature level 30).
 	DateCreated *int `json:"date_created,omitempty"`
+
+	// DefaultCodeBlockLanguage The default language used in Markdown code blocks
+	// in messages sent to the channel.
+	//
+	// When set to empty string, realm's default code block
+	// language is used.
+	//
+	// **Changes**: New in Zulip 14.0 (feature level 530).
+	//
+	//
+	// Example: python
+	DefaultCodeBlockLanguage *DefaultCodeBlockLanguage `json:"default_code_block_language,omitempty"`
 
 	// DefaultPushNotifications Whether mobile push notifications will be enabled by default when a
 	// user first subscribes to this channel, potentially overriding the
@@ -4969,6 +4982,17 @@ type DefaultChannelGroup struct {
 	// single stream in the default stream group.
 	Streams *[]int `json:"streams,omitempty"`
 }
+
+// DefaultCodeBlockLanguage The default language used in Markdown code blocks
+// in messages sent to the channel.
+//
+// When set to empty string, realm's default code block
+// language is used.
+//
+// **Changes**: New in Zulip 14.0 (feature level 530).
+//
+// Example: python
+type DefaultCodeBlockLanguage = string
 
 // DefaultPushNotifications Whether mobile push notifications will be enabled by default when a
 // user first subscribes to this channel, potentially overriding the
@@ -6714,6 +6738,18 @@ type Subscription struct {
 	// **Changes**: New in Zulip 4.0 (feature level 30).
 	DateCreated *int `json:"date_created,omitempty"`
 
+	// DefaultCodeBlockLanguage The default language used in Markdown code blocks
+	// in messages sent to the channel.
+	//
+	// When set to empty string, realm's default code block
+	// language is used.
+	//
+	// **Changes**: New in Zulip 14.0 (feature level 530).
+	//
+	//
+	// Example: python
+	DefaultCodeBlockLanguage *DefaultCodeBlockLanguage `json:"default_code_block_language,omitempty"`
+
 	// DefaultPushNotifications Whether mobile push notifications will be enabled by default when a
 	// user first subscribes to this channel, potentially overriding the
 	// user's [default mobile notification
@@ -7919,6 +7955,18 @@ type CreateChannelFormdataBody struct {
 	CanResolveTopicsGroup             *CanResolveTopicsGroup             `form:"can_resolve_topics_group,omitempty" json:"can_resolve_topics_group,omitempty"`
 	CanSendMessageGroup               *CanSendMessageGroup               `form:"can_send_message_group,omitempty" json:"can_send_message_group,omitempty"`
 	CanSubscribeGroup                 *CanSubscribeGroup                 `form:"can_subscribe_group,omitempty" json:"can_subscribe_group,omitempty"`
+
+	// DefaultCodeBlockLanguage The default language used in Markdown code blocks
+	// in messages sent to the channel.
+	//
+	// When set to empty string, realm's default code block
+	// language is used.
+	//
+	// **Changes**: New in Zulip 14.0 (feature level 530).
+	//
+	//
+	// Example: python
+	DefaultCodeBlockLanguage *DefaultCodeBlockLanguage `form:"default_code_block_language,omitempty" json:"default_code_block_language,omitempty"`
 
 	// DefaultPushNotifications Whether mobile push notifications will be enabled by default when a
 	// user first subscribes to this channel, potentially overriding the
@@ -13268,6 +13316,19 @@ type RenderMessageFormdataBody struct {
 	// Example: Hello
 	Content RequiredContent `form:"content" json:"content"`
 
+	// DefaultCodeBlockLanguage The language used to render Markdown code blocks when
+	// the code block doesn't specify one.
+	//
+	// Passing the empty string will mean that no language
+	// will be used to render code blocks. If not specified,
+	// the organization's default code block language is used.
+	//
+	// **Changes**: New in Zulip 14.0 (feature level 530).
+	//
+	//
+	// Example: python
+	DefaultCodeBlockLanguage *string `form:"default_code_block_language,omitempty" json:"default_code_block_language,omitempty"`
+
 	// PopulateUrlEmbedData Whether the server should populate
 	// [URL embed data](/help/image-video-and-website-previews)
 	// for the links in `content`: data the server already has is
@@ -17300,6 +17361,18 @@ type UpdateStreamFormdataBody struct {
 		Old *UpdateStreamFormdataBody_CanSubscribeGroup_Old `json:"old,omitempty"`
 	} `form:"can_subscribe_group,omitempty" json:"can_subscribe_group,omitempty"`
 
+	// DefaultCodeBlockLanguage The default language used in Markdown code blocks
+	// in messages sent to the channel.
+	//
+	// When set to empty string, realm's default code block
+	// language is used.
+	//
+	// **Changes**: New in Zulip 14.0 (feature level 530).
+	//
+	//
+	// Example: python
+	DefaultCodeBlockLanguage *DefaultCodeBlockLanguage `form:"default_code_block_language,omitempty" json:"default_code_block_language,omitempty"`
+
 	// DefaultPushNotifications Whether mobile push notifications will be enabled by default when a
 	// user first subscribes to this channel, potentially overriding the
 	// user's [default mobile notification
@@ -19478,6 +19551,18 @@ type SubscribeFormdataBody struct {
 	CanResolveTopicsGroup             *CanResolveTopicsGroup             `form:"can_resolve_topics_group,omitempty" json:"can_resolve_topics_group,omitempty"`
 	CanSendMessageGroup               *CanSendMessageGroup               `form:"can_send_message_group,omitempty" json:"can_send_message_group,omitempty"`
 	CanSubscribeGroup                 *CanSubscribeGroup                 `form:"can_subscribe_group,omitempty" json:"can_subscribe_group,omitempty"`
+
+	// DefaultCodeBlockLanguage The default language used in Markdown code blocks
+	// in messages sent to the channel.
+	//
+	// When set to empty string, realm's default code block
+	// language is used.
+	//
+	// **Changes**: New in Zulip 14.0 (feature level 530).
+	//
+	//
+	// Example: python
+	DefaultCodeBlockLanguage *DefaultCodeBlockLanguage `form:"default_code_block_language,omitempty" json:"default_code_block_language,omitempty"`
 
 	// DefaultPushNotifications Whether mobile push notifications will be enabled by default when a
 	// user first subscribes to this channel, potentially overriding the
@@ -67151,6 +67236,7 @@ type RegisterQueueResponse struct {
 			CanSubscribeGroup                 interface{} `json:"can_subscribe_group,omitempty"`
 			CreatorId                         interface{} `json:"creator_id,omitempty"`
 			DateCreated                       interface{} `json:"date_created,omitempty"`
+			DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language,omitempty"`
 			DefaultPushNotifications          interface{} `json:"default_push_notifications,omitempty"`
 			Description                       interface{} `json:"description,omitempty"`
 			FirstMessageId                    interface{} `json:"first_message_id,omitempty"`
@@ -70692,6 +70778,7 @@ func (r RegisterQueueResponse) GetJSON200() *struct {
 		CanSubscribeGroup                 interface{} `json:"can_subscribe_group,omitempty"`
 		CreatorId                         interface{} `json:"creator_id,omitempty"`
 		DateCreated                       interface{} `json:"date_created,omitempty"`
+		DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language,omitempty"`
 		DefaultPushNotifications          interface{} `json:"default_push_notifications,omitempty"`
 		Description                       interface{} `json:"description,omitempty"`
 		FirstMessageId                    interface{} `json:"first_message_id,omitempty"`
@@ -74990,6 +75077,7 @@ type GetStreamsResponse struct {
 			CanSubscribeGroup                 interface{} `json:"can_subscribe_group"`
 			CreatorId                         interface{} `json:"creator_id"`
 			DateCreated                       interface{} `json:"date_created"`
+			DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language"`
 			DefaultPushNotifications          interface{} `json:"default_push_notifications"`
 			Description                       interface{} `json:"description"`
 			FirstMessageId                    interface{} `json:"first_message_id"`
@@ -75054,6 +75142,7 @@ func (r GetStreamsResponse) GetJSON200() *struct {
 		CanSubscribeGroup                 interface{} `json:"can_subscribe_group"`
 		CreatorId                         interface{} `json:"creator_id"`
 		DateCreated                       interface{} `json:"date_created"`
+		DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language"`
 		DefaultPushNotifications          interface{} `json:"default_push_notifications"`
 		Description                       interface{} `json:"description"`
 		FirstMessageId                    interface{} `json:"first_message_id"`
@@ -90162,6 +90251,7 @@ func ParseRegisterQueueResponse(rsp *http.Response) (*RegisterQueueResponse, err
 				CanSubscribeGroup                 interface{} `json:"can_subscribe_group,omitempty"`
 				CreatorId                         interface{} `json:"creator_id,omitempty"`
 				DateCreated                       interface{} `json:"date_created,omitempty"`
+				DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language,omitempty"`
 				DefaultPushNotifications          interface{} `json:"default_push_notifications,omitempty"`
 				Description                       interface{} `json:"description,omitempty"`
 				FirstMessageId                    interface{} `json:"first_message_id,omitempty"`
@@ -93932,6 +94022,7 @@ func ParseGetStreamsResponse(rsp *http.Response) (*GetStreamsResponse, error) {
 				CanSubscribeGroup                 interface{} `json:"can_subscribe_group"`
 				CreatorId                         interface{} `json:"creator_id"`
 				DateCreated                       interface{} `json:"date_created"`
+				DefaultCodeBlockLanguage          interface{} `json:"default_code_block_language"`
 				DefaultPushNotifications          interface{} `json:"default_push_notifications"`
 				Description                       interface{} `json:"description"`
 				FirstMessageId                    interface{} `json:"first_message_id"`

@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.0, 2026-12-11
+
+- Added `DefaultCodeBlockLanguage` type, a string alias for the default Markdown code block language of a channel (new in Zulip 14.0, feature level 530).
+- Added the `DefaultCodeBlockLanguage` field to `BasicChannel`, `BasicChannelBase`, `Subscription`, `CreateChannelFormdataBody`, `CreateChannelFormdataRequestBody`, `UpdateStreamFormdataBody`, `UpdateStreamFormdataRequestBody`, `SubscribeFormdataBody` and `SubscribeFormdataRequestBody`.
+- Added the `DefaultCodeBlockLanguage` field to `RenderMessageFormdataBody` and `RenderMessageFormdataRequestBody`, to set the language used for code blocks that name none.
+- Breaking: the anonymous struct behind `GetStreamsResponse.JSON200` and `RegisterQueueResponse.JSON200` gained a `DefaultCodeBlockLanguage` field. The Go type of these fields and of `GetStreamsResponse.GetJSON200` and `RegisterQueueResponse.GetJSON200` changed, so code that names that struct type must be updated. Code that only reads fields still compiles.
+- Moved the pinned Go toolchain to 1.26.12 (`go.mod`, `Dockerfile.dev`) to pick up `net/http` fixes reported by `govulncheck`.
+
 ## v0.5.3, 2026-12-09
 
 - Added support for the optional `Idempotency-Key` request header on `SendMessage` (Zulip 14.0, feature level 529). The doc comments on `SendMessage`, `SendMessageWithBody` and the matching `ClientInterface` methods now describe it. Before Zulip 14.0 the header was ignored.
