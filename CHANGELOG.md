@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.1, 2026-12-18
+
+- Marked the `BasicBotBase` fields `DefaultAllPublicStreams`, `DefaultEventsRegisterStream` and `DefaultSendingStream` as deprecated in their doc comments. Zulip 14.0 (feature level 531) deprecated them and will remove them in a future release. Go tools such as staticcheck now flag uses of these fields.
+- Clarified the doc comments of `DefaultEventsRegisterStream` and `DefaultSendingStream` on `BasicBotBase`: the value is the channel name.
+
 ## v0.6.0, 2026-12-11
 
 - Added `DefaultCodeBlockLanguage` type, a string alias for the default Markdown code block language of a channel (new in Zulip 14.0, feature level 530).

@@ -4179,14 +4179,26 @@ type BasicBot struct {
 // BasicBotBase defines model for BasicBotBase.
 type BasicBotBase struct {
 	// DefaultAllPublicStreams Whether the bot can send messages to all channels by default.
+	//
+	// **Changes**: Deprecated in Zulip 14.0 (feature level 531)
+	// and will be removed in a future release.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DefaultAllPublicStreams *bool `json:"default_all_public_streams,omitempty"`
 
-	// DefaultEventsRegisterStream The default channel for which the bot receives events/register data.
-	// If `null`, the bot doesn't have such a default channel.
+	// DefaultEventsRegisterStream The name of default channel for which the bot receives events/register
+	// data. If `null`, the bot doesn't have such a default channel.
+	//
+	// **Changes**: Deprecated in Zulip 14.0 (feature level 531)
+	// and will be removed in a future release.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DefaultEventsRegisterStream *string `json:"default_events_register_stream,omitempty"`
 
-	// DefaultSendingStream The default sending channel of the bot. If `null`, the bot doesn't
-	// have a default sending channel.
+	// DefaultSendingStream The name of the default sending channel of the bot. If `null`,
+	// the bot doesn't have a default sending channel.
+	//
+	// **Changes**: Deprecated in Zulip 14.0 (feature level 531)
+	// and will be removed in a future release.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DefaultSendingStream *string `json:"default_sending_stream,omitempty"`
 
 	// Services An array containing extra configuration fields only relevant for
