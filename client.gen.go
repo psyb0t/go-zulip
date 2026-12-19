@@ -5822,6 +5822,9 @@ type MessagesBase struct {
 		//
 		// The rendered HTML representation of `prev_content`.
 		//
+		// Will be `null` if the server had not rendered that content,
+		// which is possible for messages from a data import.
+		//
 		// See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
 		PrevRenderedContent *string `json:"prev_rendered_content,omitempty"`
 
@@ -9628,6 +9631,9 @@ type GetEvents200JSONResponseBodyEvents38 struct {
 	//
 	// The original content of the message with ID `message_id`
 	// immediately prior to this edit, rendered as HTML.
+	//
+	// Will be `null` if the server had not rendered that content,
+	// which is possible for messages from a data import.
 	//
 	// See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
 	OrigRenderedContent *string `json:"orig_rendered_content,omitempty"`

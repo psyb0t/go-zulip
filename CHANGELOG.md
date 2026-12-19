@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.2, 2026-12-19
+
+- Updated doc comments for `PrevRenderedContent` on the anonymous edit history struct in `MessagesBase` and for `OrigRenderedContent` on `GetEvents200JSONResponseBodyEvents38`. They now say the value is `null` when the server had not rendered that content, which is possible for messages from a data import.
+- No exported API changed.
+
 ## v0.6.1, 2026-12-18
 
 - Marked the `BasicBotBase` fields `DefaultAllPublicStreams`, `DefaultEventsRegisterStream` and `DefaultSendingStream` as deprecated in their doc comments. Zulip 14.0 (feature level 531) deprecated them and will remove them in a future release. Go tools such as staticcheck now flag uses of these fields.
