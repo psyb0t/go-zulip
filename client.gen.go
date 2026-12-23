@@ -10943,6 +10943,7 @@ type GetEvents200JSONResponseBodyEvents72 struct {
 		CanAddCustomEmojiGroup              *GetEvents200JSONResponseBody_Events_72_Data_CanAddCustomEmojiGroup              `json:"can_add_custom_emoji_group,omitempty"`
 		CanAddSubscribersGroup              *GetEvents200JSONResponseBody_Events_72_Data_CanAddSubscribersGroup              `json:"can_add_subscribers_group,omitempty"`
 		CanCreateBotsGroup                  *GetEvents200JSONResponseBody_Events_72_Data_CanCreateBotsGroup                  `json:"can_create_bots_group,omitempty"`
+		CanCreateCallsGroup                 *GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup                 `json:"can_create_calls_group,omitempty"`
 		CanCreateGroups                     *GetEvents200JSONResponseBody_Events_72_Data_CanCreateGroups                     `json:"can_create_groups,omitempty"`
 		CanCreatePrivateChannelGroup        *GetEvents200JSONResponseBody_Events_72_Data_CanCreatePrivateChannelGroup        `json:"can_create_private_channel_group,omitempty"`
 		CanCreatePublicChannelGroup         *GetEvents200JSONResponseBody_Events_72_Data_CanCreatePublicChannelGroup         `json:"can_create_public_channel_group,omitempty"`
@@ -11563,6 +11564,26 @@ type GetEvents200JSONResponseBodyEvents72DataCanCreateBotsGroup1 struct {
 
 // GetEvents200JSONResponseBody_Events_72_Data_CanCreateBotsGroup defines parameters for GetEvents.
 type GetEvents200JSONResponseBody_Events_72_Data_CanCreateBotsGroup struct {
+	union json.RawMessage
+}
+
+// GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0 defines parameters for GetEvents.
+type GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0 = int
+
+// GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1 defines parameters for GetEvents.
+type GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1 struct {
+	// DirectMembers The list of IDs of individual users in the collection of users with this permission.
+	//
+	// **Changes**: Prior to Zulip 10.0 (feature level 303), this list would include
+	// deactivated users who had the permission before being deactivated.
+	DirectMembers *[]int `json:"direct_members,omitempty"`
+
+	// DirectSubgroups The list of IDs of the groups in the collection of users with this permission.
+	DirectSubgroups *[]int `json:"direct_subgroups,omitempty"`
+}
+
+// GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup defines parameters for GetEvents.
+type GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup struct {
 	union json.RawMessage
 }
 
@@ -15623,6 +15644,26 @@ type RegisterQueue200JSONResponseBodyRealmCanCreateBotsGroup1 struct {
 
 // RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup defines parameters for RegisterQueue.
 type RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup struct {
+	union json.RawMessage
+}
+
+// RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0 defines parameters for RegisterQueue.
+type RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0 = int
+
+// RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1 defines parameters for RegisterQueue.
+type RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1 struct {
+	// DirectMembers The list of IDs of individual users in the collection of users with this permission.
+	//
+	// **Changes**: Prior to Zulip 10.0 (feature level 303), this list would include
+	// deactivated users who had the permission before being deactivated.
+	DirectMembers *[]int `json:"direct_members,omitempty"`
+
+	// DirectSubgroups The list of IDs of the groups in the collection of users with this permission.
+	DirectSubgroups *[]int `json:"direct_subgroups,omitempty"`
+}
+
+// RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup defines parameters for RegisterQueue.
+type RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup struct {
 	union json.RawMessage
 }
 
@@ -24037,6 +24078,68 @@ func (t *GetEvents200JSONResponseBody_Events_72_Data_CanCreateBotsGroup) Unmarsh
 	return err
 }
 
+// AsGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0 returns the union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup as a GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0
+func (t GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) AsGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0() (GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0, error) {
+	var body GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0 overwrites any union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup as the provided GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0
+func (t *GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) FromGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0(v GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0 performs a merge with any union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup, using the provided GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0
+func (t *GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) MergeGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0(v GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1 returns the union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup as a GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1
+func (t GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) AsGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1() (GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1, error) {
+	var body GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1 overwrites any union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup as the provided GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1
+func (t *GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) FromGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1(v GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1 performs a merge with any union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup, using the provided GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1
+func (t *GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) MergeGetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1(v GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsGetEvents200JSONResponseBodyEvents72DataCanCreateGroups0 returns the union data inside the GetEvents200JSONResponseBody_Events_72_Data_CanCreateGroups as a GetEvents200JSONResponseBodyEvents72DataCanCreateGroups0
 func (t GetEvents200JSONResponseBody_Events_72_Data_CanCreateGroups) AsGetEvents200JSONResponseBodyEvents72DataCanCreateGroups0() (GetEvents200JSONResponseBodyEvents72DataCanCreateGroups0, error) {
 	var body GetEvents200JSONResponseBodyEvents72DataCanCreateGroups0
@@ -30107,6 +30210,68 @@ func (t RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup) MarshalJSON() 
 }
 
 func (t *RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0 returns the union data inside the RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup as a RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0
+func (t RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) AsRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0() (RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0, error) {
+	var body RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0 overwrites any union data inside the RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup as the provided RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0
+func (t *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) FromRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0(v RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0 performs a merge with any union data inside the RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup, using the provided RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0
+func (t *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) MergeRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0(v RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1 returns the union data inside the RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup as a RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1
+func (t RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) AsRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1() (RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1, error) {
+	var body RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1 overwrites any union data inside the RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup as the provided RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1
+func (t *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) FromRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1(v RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1 performs a merge with any union data inside the RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup, using the provided RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1
+func (t *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) MergeRegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1(v RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -36271,14 +36436,21 @@ type ClientInterface interface {
 	//
 	// Create a video call URL for a BigBlueButton video call.
 	// Requires [BigBlueButton 2.4+](/integrations/big-blue-button)
-	// to be configured on the Zulip server.
+	// to be configured on the Zulip server, and the current user
+	// to have permission under the organization's
+	// `can_create_calls_group` realm setting.
 	//
 	// The acting user will be given the moderator role on the call.
 	//
 	// Returns an error if BigBlueButton isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create
+	// BigBlueButton call links if it was configured on the Zulip
+	// server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured BigBlueButton as its video call provider.
 	//
@@ -36293,12 +36465,18 @@ type ClientInterface interface {
 	//
 	// Create a video call URL for a Constructor Groups video call.
 	// Requires [Constructor Groups](/integrations/constructor-groups)
-	// to be configured on the Zulip server.
+	// to be configured on the Zulip server, and the current user to
+	// have permission under the organization's
+	// `can_create_calls_group` realm setting.
 	//
 	// Returns an error if Constructor Groups isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Constructor
+	// Groups call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Constructor Groups as its video call provider.
 	//
@@ -36312,7 +36490,8 @@ type ClientInterface interface {
 	// Create a video call URL for a Google Meet video call.
 	//
 	// Requires the [Google Meet integration](/integrations/google-meet) to be
-	// configured on the Zulip server.
+	// configured on the Zulip server, and the current user to have permission
+	// under the organization's `can_create_calls_group` realm setting.
 	//
 	// Clients should confirm that the user has completed the OAuth process
 	// with Google and has a Google Meet token before attempting to create a
@@ -36323,7 +36502,11 @@ type ClientInterface interface {
 	// Returns an error if Google Meet isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Google Meet
+	// call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Google Meet as its video call provider.
 	//
@@ -36336,12 +36519,17 @@ type ClientInterface interface {
 	//
 	// Create a video call URL for a Nextcloud Talk video call. Requires
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-	// Zulip server.
+	// Zulip server, and the current user to have permission under the
+	// organization's `can_create_calls_group` realm setting.
 	//
 	// Returns an error if Nextcloud Talk isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Nextcloud
+	// Talk call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Nextcloud Talk as its video call provider.
 	//
@@ -36356,12 +36544,17 @@ type ClientInterface interface {
 	//
 	// Create a video call URL for a Nextcloud Talk video call. Requires
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-	// Zulip server.
+	// Zulip server, and the current user to have permission under the
+	// organization's `can_create_calls_group` realm setting.
 	//
 	// Returns an error if Nextcloud Talk isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Nextcloud
+	// Talk call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Nextcloud Talk as its video call provider.
 	//
@@ -36377,7 +36570,8 @@ type ClientInterface interface {
 	// Create a video call URL for a Webex video call.
 	//
 	// Requires [Webex integration](/integrations/webex) to be configured
-	// on the Zulip server.
+	// on the Zulip server, and the current user to have permission under
+	// the organization's `can_create_calls_group` realm setting.
 	//
 	// Clients should confirm that the user has completed the OAuth process
 	// with Webex and has a Webex token before attempting to create a video
@@ -36388,7 +36582,11 @@ type ClientInterface interface {
 	// Returns an error if Webex isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Webex call
+	// links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Webex as its video call provider.
 	//
@@ -41155,14 +41353,21 @@ func (c *Client) RegenerateBotApiKey(ctx context.Context, botId BotId, reqEditor
 //
 // Create a video call URL for a BigBlueButton video call.
 // Requires [BigBlueButton 2.4+](/integrations/big-blue-button)
-// to be configured on the Zulip server.
+// to be configured on the Zulip server, and the current user
+// to have permission under the organization's
+// `can_create_calls_group` realm setting.
 //
 // The acting user will be given the moderator role on the call.
 //
 // Returns an error if BigBlueButton isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create
+// BigBlueButton call links if it was configured on the Zulip
+// server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured BigBlueButton as its video call provider.
 //
@@ -41187,12 +41392,18 @@ func (c *Client) CreateBigBlueButtonVideoCall(ctx context.Context, params *Creat
 //
 // Create a video call URL for a Constructor Groups video call.
 // Requires [Constructor Groups](/integrations/constructor-groups)
-// to be configured on the Zulip server.
+// to be configured on the Zulip server, and the current user to
+// have permission under the organization's
+// `can_create_calls_group` realm setting.
 //
 // Returns an error if Constructor Groups isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Constructor
+// Groups call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Constructor Groups as its video call provider.
 //
@@ -41216,7 +41427,8 @@ func (c *Client) CreateConstructorGroupsVideoCall(ctx context.Context, reqEditor
 // Create a video call URL for a Google Meet video call.
 //
 // Requires the [Google Meet integration](/integrations/google-meet) to be
-// configured on the Zulip server.
+// configured on the Zulip server, and the current user to have permission
+// under the organization's `can_create_calls_group` realm setting.
 //
 // Clients should confirm that the user has completed the OAuth process
 // with Google and has a Google Meet token before attempting to create a
@@ -41227,7 +41439,11 @@ func (c *Client) CreateConstructorGroupsVideoCall(ctx context.Context, reqEditor
 // Returns an error if Google Meet isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Google Meet
+// call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Google Meet as its video call provider.
 //
@@ -41250,12 +41466,17 @@ func (c *Client) CreateGoogleMeetVideoCall(ctx context.Context, reqEditors ...Re
 //
 // Create a video call URL for a Nextcloud Talk video call. Requires
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-// Zulip server.
+// Zulip server, and the current user to have permission under the
+// organization's `can_create_calls_group` realm setting.
 //
 // Returns an error if Nextcloud Talk isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Nextcloud
+// Talk call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Nextcloud Talk as its video call provider.
 //
@@ -41280,12 +41501,17 @@ func (c *Client) CreateNextcloudTalkVideoCallWithBody(ctx context.Context, conte
 //
 // Create a video call URL for a Nextcloud Talk video call. Requires
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-// Zulip server.
+// Zulip server, and the current user to have permission under the
+// organization's `can_create_calls_group` realm setting.
 //
 // Returns an error if Nextcloud Talk isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Nextcloud
+// Talk call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Nextcloud Talk as its video call provider.
 //
@@ -41311,7 +41537,8 @@ func (c *Client) CreateNextcloudTalkVideoCallWithFormdataBody(ctx context.Contex
 // Create a video call URL for a Webex video call.
 //
 // Requires [Webex integration](/integrations/webex) to be configured
-// on the Zulip server.
+// on the Zulip server, and the current user to have permission under
+// the organization's `can_create_calls_group` realm setting.
 //
 // Clients should confirm that the user has completed the OAuth process
 // with Webex and has a Webex token before attempting to create a video
@@ -41322,7 +41549,11 @@ func (c *Client) CreateNextcloudTalkVideoCallWithFormdataBody(ctx context.Contex
 // Returns an error if Webex isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Webex call
+// links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Webex as its video call provider.
 //
@@ -55950,14 +56181,21 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a video call URL for a BigBlueButton video call.
 	// Requires [BigBlueButton 2.4+](/integrations/big-blue-button)
-	// to be configured on the Zulip server.
+	// to be configured on the Zulip server, and the current user
+	// to have permission under the organization's
+	// `can_create_calls_group` realm setting.
 	//
 	// The acting user will be given the moderator role on the call.
 	//
 	// Returns an error if BigBlueButton isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create
+	// BigBlueButton call links if it was configured on the Zulip
+	// server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured BigBlueButton as its video call provider.
 	//
@@ -55974,12 +56212,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a video call URL for a Constructor Groups video call.
 	// Requires [Constructor Groups](/integrations/constructor-groups)
-	// to be configured on the Zulip server.
+	// to be configured on the Zulip server, and the current user to
+	// have permission under the organization's
+	// `can_create_calls_group` realm setting.
 	//
 	// Returns an error if Constructor Groups isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Constructor
+	// Groups call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Constructor Groups as its video call provider.
 	//
@@ -55995,7 +56239,8 @@ type ClientWithResponsesInterface interface {
 	// Create a video call URL for a Google Meet video call.
 	//
 	// Requires the [Google Meet integration](/integrations/google-meet) to be
-	// configured on the Zulip server.
+	// configured on the Zulip server, and the current user to have permission
+	// under the organization's `can_create_calls_group` realm setting.
 	//
 	// Clients should confirm that the user has completed the OAuth process
 	// with Google and has a Google Meet token before attempting to create a
@@ -56006,7 +56251,11 @@ type ClientWithResponsesInterface interface {
 	// Returns an error if Google Meet isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Google Meet
+	// call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Google Meet as its video call provider.
 	//
@@ -56021,12 +56270,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a video call URL for a Nextcloud Talk video call. Requires
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-	// Zulip server.
+	// Zulip server, and the current user to have permission under the
+	// organization's `can_create_calls_group` realm setting.
 	//
 	// Returns an error if Nextcloud Talk isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Nextcloud
+	// Talk call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Nextcloud Talk as its video call provider.
 	//
@@ -56041,12 +56295,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a video call URL for a Nextcloud Talk video call. Requires
 	// [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-	// Zulip server.
+	// Zulip server, and the current user to have permission under the
+	// organization's `can_create_calls_group` realm setting.
 	//
 	// Returns an error if Nextcloud Talk isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Nextcloud
+	// Talk call links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Nextcloud Talk as its video call provider.
 	//
@@ -56062,7 +56321,8 @@ type ClientWithResponsesInterface interface {
 	// Create a video call URL for a Webex video call.
 	//
 	// Requires [Webex integration](/integrations/webex) to be configured
-	// on the Zulip server.
+	// on the Zulip server, and the current user to have permission under
+	// the organization's `can_create_calls_group` realm setting.
 	//
 	// Clients should confirm that the user has completed the OAuth process
 	// with Webex and has a Webex token before attempting to create a video
@@ -56073,7 +56333,11 @@ type ClientWithResponsesInterface interface {
 	// Returns an error if Webex isn't the organization's
 	// [configured call provider](/help/configure-call-provider).
 	//
-	// **Changes**: Prior to Zulip 14.0 (feature level 528),
+	// **Changes**: Prior to Zulip 14.0 (feature level 533),
+	// any user in the organization could create Webex call
+	// links if it was configured on the Zulip server.
+	//
+	// Prior to Zulip 14.0 (feature level 528),
 	// this endpoint did not verify that the organization had
 	// configured Webex as its video call provider.
 	//
@@ -67481,6 +67745,7 @@ type RegisterQueueResponse struct {
 		RealmCanAddCustomEmojiGroup              *RegisterQueue200JSONResponseBody_RealmCanAddCustomEmojiGroup              `json:"realm_can_add_custom_emoji_group,omitempty"`
 		RealmCanAddSubscribersGroup              *RegisterQueue200JSONResponseBody_RealmCanAddSubscribersGroup              `json:"realm_can_add_subscribers_group,omitempty"`
 		RealmCanCreateBotsGroup                  *RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup                  `json:"realm_can_create_bots_group,omitempty"`
+		RealmCanCreateCallsGroup                 *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup                 `json:"realm_can_create_calls_group,omitempty"`
 		RealmCanCreateGroups                     *RegisterQueue200JSONResponseBody_RealmCanCreateGroups                     `json:"realm_can_create_groups,omitempty"`
 		RealmCanCreatePrivateChannelGroup        *RegisterQueue200JSONResponseBody_RealmCanCreatePrivateChannelGroup        `json:"realm_can_create_private_channel_group,omitempty"`
 		RealmCanCreatePublicChannelGroup         *RegisterQueue200JSONResponseBody_RealmCanCreatePublicChannelGroup         `json:"realm_can_create_public_channel_group,omitempty"`
@@ -71023,6 +71288,7 @@ func (r RegisterQueueResponse) GetJSON200() *struct {
 	RealmCanAddCustomEmojiGroup              *RegisterQueue200JSONResponseBody_RealmCanAddCustomEmojiGroup              `json:"realm_can_add_custom_emoji_group,omitempty"`
 	RealmCanAddSubscribersGroup              *RegisterQueue200JSONResponseBody_RealmCanAddSubscribersGroup              `json:"realm_can_add_subscribers_group,omitempty"`
 	RealmCanCreateBotsGroup                  *RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup                  `json:"realm_can_create_bots_group,omitempty"`
+	RealmCanCreateCallsGroup                 *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup                 `json:"realm_can_create_calls_group,omitempty"`
 	RealmCanCreateGroups                     *RegisterQueue200JSONResponseBody_RealmCanCreateGroups                     `json:"realm_can_create_groups,omitempty"`
 	RealmCanCreatePrivateChannelGroup        *RegisterQueue200JSONResponseBody_RealmCanCreatePrivateChannelGroup        `json:"realm_can_create_private_channel_group,omitempty"`
 	RealmCanCreatePublicChannelGroup         *RegisterQueue200JSONResponseBody_RealmCanCreatePublicChannelGroup         `json:"realm_can_create_public_channel_group,omitempty"`
@@ -79793,14 +80059,21 @@ func (c *ClientWithResponses) RegenerateBotApiKeyWithResponse(ctx context.Contex
 //
 // Create a video call URL for a BigBlueButton video call.
 // Requires [BigBlueButton 2.4+](/integrations/big-blue-button)
-// to be configured on the Zulip server.
+// to be configured on the Zulip server, and the current user
+// to have permission under the organization's
+// `can_create_calls_group` realm setting.
 //
 // The acting user will be given the moderator role on the call.
 //
 // Returns an error if BigBlueButton isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create
+// BigBlueButton call links if it was configured on the Zulip
+// server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured BigBlueButton as its video call provider.
 //
@@ -79823,12 +80096,18 @@ func (c *ClientWithResponses) CreateBigBlueButtonVideoCallWithResponse(ctx conte
 //
 // Create a video call URL for a Constructor Groups video call.
 // Requires [Constructor Groups](/integrations/constructor-groups)
-// to be configured on the Zulip server.
+// to be configured on the Zulip server, and the current user to
+// have permission under the organization's
+// `can_create_calls_group` realm setting.
 //
 // Returns an error if Constructor Groups isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Constructor
+// Groups call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Constructor Groups as its video call provider.
 //
@@ -79850,7 +80129,8 @@ func (c *ClientWithResponses) CreateConstructorGroupsVideoCallWithResponse(ctx c
 // Create a video call URL for a Google Meet video call.
 //
 // Requires the [Google Meet integration](/integrations/google-meet) to be
-// configured on the Zulip server.
+// configured on the Zulip server, and the current user to have permission
+// under the organization's `can_create_calls_group` realm setting.
 //
 // Clients should confirm that the user has completed the OAuth process
 // with Google and has a Google Meet token before attempting to create a
@@ -79861,7 +80141,11 @@ func (c *ClientWithResponses) CreateConstructorGroupsVideoCallWithResponse(ctx c
 // Returns an error if Google Meet isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Google Meet
+// call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Google Meet as its video call provider.
 //
@@ -79882,12 +80166,17 @@ func (c *ClientWithResponses) CreateGoogleMeetVideoCallWithResponse(ctx context.
 //
 // Create a video call URL for a Nextcloud Talk video call. Requires
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-// Zulip server.
+// Zulip server, and the current user to have permission under the
+// organization's `can_create_calls_group` realm setting.
 //
 // Returns an error if Nextcloud Talk isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Nextcloud
+// Talk call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Nextcloud Talk as its video call provider.
 //
@@ -79908,12 +80197,17 @@ func (c *ClientWithResponses) CreateNextcloudTalkVideoCallWithBodyWithResponse(c
 //
 // Create a video call URL for a Nextcloud Talk video call. Requires
 // [Nextcloud Talk](/integrations/nextcloud-talk) to be configured on the
-// Zulip server.
+// Zulip server, and the current user to have permission under the
+// organization's `can_create_calls_group` realm setting.
 //
 // Returns an error if Nextcloud Talk isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Nextcloud
+// Talk call links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Nextcloud Talk as its video call provider.
 //
@@ -79935,7 +80229,8 @@ func (c *ClientWithResponses) CreateNextcloudTalkVideoCallWithFormdataBodyWithRe
 // Create a video call URL for a Webex video call.
 //
 // Requires [Webex integration](/integrations/webex) to be configured
-// on the Zulip server.
+// on the Zulip server, and the current user to have permission under
+// the organization's `can_create_calls_group` realm setting.
 //
 // Clients should confirm that the user has completed the OAuth process
 // with Webex and has a Webex token before attempting to create a video
@@ -79946,7 +80241,11 @@ func (c *ClientWithResponses) CreateNextcloudTalkVideoCallWithFormdataBodyWithRe
 // Returns an error if Webex isn't the organization's
 // [configured call provider](/help/configure-call-provider).
 //
-// **Changes**: Prior to Zulip 14.0 (feature level 528),
+// **Changes**: Prior to Zulip 14.0 (feature level 533),
+// any user in the organization could create Webex call
+// links if it was configured on the Zulip server.
+//
+// Prior to Zulip 14.0 (feature level 528),
 // this endpoint did not verify that the organization had
 // configured Webex as its video call provider.
 //
@@ -90496,6 +90795,7 @@ func ParseRegisterQueueResponse(rsp *http.Response) (*RegisterQueueResponse, err
 			RealmCanAddCustomEmojiGroup              *RegisterQueue200JSONResponseBody_RealmCanAddCustomEmojiGroup              `json:"realm_can_add_custom_emoji_group,omitempty"`
 			RealmCanAddSubscribersGroup              *RegisterQueue200JSONResponseBody_RealmCanAddSubscribersGroup              `json:"realm_can_add_subscribers_group,omitempty"`
 			RealmCanCreateBotsGroup                  *RegisterQueue200JSONResponseBody_RealmCanCreateBotsGroup                  `json:"realm_can_create_bots_group,omitempty"`
+			RealmCanCreateCallsGroup                 *RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup                 `json:"realm_can_create_calls_group,omitempty"`
 			RealmCanCreateGroups                     *RegisterQueue200JSONResponseBody_RealmCanCreateGroups                     `json:"realm_can_create_groups,omitempty"`
 			RealmCanCreatePrivateChannelGroup        *RegisterQueue200JSONResponseBody_RealmCanCreatePrivateChannelGroup        `json:"realm_can_create_private_channel_group,omitempty"`
 			RealmCanCreatePublicChannelGroup         *RegisterQueue200JSONResponseBody_RealmCanCreatePublicChannelGroup         `json:"realm_can_create_public_channel_group,omitempty"`

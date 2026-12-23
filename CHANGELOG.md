@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.0, 2026-12-23
+
+- Breaking: `RegisterQueueResponse.JSON200` and `RegisterQueueResponse.GetJSON200` return a different anonymous struct type because of the new `CanCreateCallsGroup` realm field, and `GetEvents200JSONResponseBodyEvents72.Data` has a different anonymous struct type for the same reason. Code that declares the old struct type must change.
+- Added the `can_create_calls_group` realm setting, which controls who may create video call links. New fields: `CanCreateCallsGroup` on the anonymous realm struct in `RegisterQueue200JSONResponseBody` and on the `GetEvents200JSONResponseBodyEvents72.Data` struct.
+- Added the union types `RegisterQueue200JSONResponseBody_RealmCanCreateCallsGroup` and `GetEvents200JSONResponseBody_Events_72_Data_CanCreateCallsGroup`, with the variants `RegisterQueue200JSONResponseBodyRealmCanCreateCallsGroup0` and `1` and `GetEvents200JSONResponseBodyEvents72DataCanCreateCallsGroup0` and `1`, plus their `As`, `From` and `Merge` methods. Variant 0 is a group ID, variant 1 has `DirectMembers` and `DirectSubgroups`.
+- Updated doc comments for the video call endpoints, such as `CreateBigBlueButtonVideoCall`, `CreateConstructorGroupsVideoCall` and `CreateGoogleMeetVideoCall`. They now say the current user needs permission under the organization's `can_create_calls_group` setting. Before Zulip 14.0 (feature level 533) any user could create call links.
+
 ## v0.6.2, 2026-12-19
 
 - Updated doc comments for `PrevRenderedContent` on the anonymous edit history struct in `MessagesBase` and for `OrigRenderedContent` on `GetEvents200JSONResponseBodyEvents38`. They now say the value is `null` when the server had not rendered that content, which is possible for messages from a data import.
